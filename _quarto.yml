@@ -1,8 +1,9 @@
 project:
   type: website
   output-dir: docs
-  exclude:
-    - filtering/least-squares.qmd
+  render:
+    - index.qmd
+    - filtering/factor-graphs.qmd
 
 website:
   title: "Navigator Logs"
