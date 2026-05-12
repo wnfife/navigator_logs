@@ -1,0 +1,29 @@
+---
+title: ""
+page-layout: full
+toc: false
+---
+
+```{=html}
+<div class="hero">
+  <div class="badge-mono">🛰 ASTRODYNAMICS &amp; ESTIMATION</div>
+  <h1>Navigator Logs</h1>
+  <p>Interactive tutorials on orbital mechanics, estimation theory, and navigation algorithms — with live visualizations and derivations.</p>
+</div>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:1.2rem; margin-bottom:2rem;">
+
+  <a class="topic-card" href="filtering/factor-graphs.html">
+    <div class="icon">🧩</div>
+    <h3>Factor Graphs</h3>
+    <p>Representing estimation problems as graphs for efficient inference.</p>
+  </a>
+
+</div>
+```
+
+## About This Site
+
+This website is for educational purposes only.
+
+All visualizations are self-contained — no server required.

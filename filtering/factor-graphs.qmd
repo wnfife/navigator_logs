@@ -1,0 +1,51 @@
+---
+title: "Factor Graphs"
+subtitle: "Graph-structured estimation and smoothing"
+author: "Navigator Logs"
+date: today
+format:
+  html:
+    code-fold: true
+    code-summary: "Show code"
+execute:
+  echo: true
+  warning: false
+---
+
+## Introduction
+
+Factor graphs turn estimation problems into **bipartite graphs**: variable nodes
+represent unknown states, and factor nodes represent constraints or likelihoods.
+This view makes it easy to scale from simple least-squares fits to large,
+multi-sensor navigation systems.
+
+## From Probabilities to Factors
+
+Suppose a posterior distribution can be written as a product of factors:
+
+$$
+p(\mathbf{x} \mid \mathbf{z}) \propto \prod_{k} \phi_k(\mathbf{x}_k)
+$$
+
+Each factor $\phi_k$ depends on a subset $\mathbf{x}_k$ of the variables.
+The resulting graph encodes **who depends on whom**, and the structure guides
+efficient inference (e.g., variable elimination, message passing, or sparse
+linear solvers).
+
+## A Tiny Navigation Example
+
+Imagine a range-only tracking problem with two states $(x_1, x_2)$ and two
+measurements $(z_1, z_2)$. A factor graph would include:
+
+- Variable nodes: $x_1$, $x_2$
+- Factor nodes: $\phi_1(x_1, z_1)$, $\phi_2(x_2, z_2)$, and a dynamics factor
+  $\phi_d(x_1, x_2)$
+
+When you linearize these factors, the graph becomes a sparse least-squares
+system. That sparsity is the key: it keeps large navigation problems tractable.
+
+## Why This Matters
+
+Factor graphs unify smoothing, batch least-squares, and many Kalman-style
+methods under one framework, making it easier to add new sensors or constraints
+without rewriting the math from scratch.

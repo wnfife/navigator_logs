@@ -1,0 +1,31 @@
+project:
+  type: website
+  output-dir: docs
+  exclude:
+    - filtering/least-squares.qmd
+
+website:
+  title: "Navigator Logs"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: filtering/factor-graphs.qmd
+        text: Factor Graphs
+    right:
+      - icon: github
+        href: https://github.com/your-username/spacecraft-nav
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    math: mathjax
+    code-fold: false
+    code-tools: true
+    fig-width: 9
+    fig-height: 6
+    html-math-method: mathjax
